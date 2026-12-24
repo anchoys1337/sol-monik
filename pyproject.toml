@@ -1,0 +1,25 @@
+[project]
+name = "sol-monik"
+version = "0.1.0"
+description = "Solana mint monitor with Discord alerts"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "aiohttp>=3.9",
+    "aiosqlite>=0.22.1",
+    "pydantic>=2",
+    "pydantic-settings>=2",
+    "pyyaml>=6.0.3",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.1.1",
+    "pytest-asyncio>=1.4.0",
+]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["solmon/tests"]
+pythonpath = ["."]
+filterwarnings = ["error::RuntimeWarning"]
